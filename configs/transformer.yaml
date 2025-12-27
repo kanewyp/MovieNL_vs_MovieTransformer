@@ -1,0 +1,34 @@
+# Transformer (DistilBERT) Configuration
+
+model:
+  name: "distilbert-base-uncased"
+  architecture: "transformer"
+  pretrained: true
+
+training:
+  batch_size: 32
+  learning_rate: 2e-5
+  num_epochs: 3
+  warmup_steps: 500
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+task1:
+  name: "sentiment_analysis"
+  task_type: "classification"
+  num_labels: 2  # positive/negative
+
+task2:
+  name: "genre_classification"
+  task_type: "multi_label_classification"
+  num_labels: 4  # drama, comedy, action, horror (example)
+
+evaluation:
+  eval_steps: 100
+  save_steps: 100
+  eval_strategy: "steps"
+
+hardware:
+  device: "cuda"
+  mixed_precision: "fp16"
+  gradient_accumulation_steps: 1

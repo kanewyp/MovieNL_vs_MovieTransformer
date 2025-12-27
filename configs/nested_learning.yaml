@@ -1,0 +1,59 @@
+# Nested Learning Configuration
+
+model:
+  name: "nested_learning"
+  architecture: "nested_learning"
+  base_dim: 768
+  num_nested_levels: 3
+
+nested_learning:
+  # Multi-speed memory consolidation
+  fast_loop:
+    timescale: 1  # Every forward pass
+  medium_loop:
+    timescale: 10  # Every N forward passes
+  slow_loop:
+    timescale: 100  # Traditional backpropagation
+
+  # Continuum Memory System
+  memory:
+    enable_cms: true
+    memory_decay: 0.95
+    
+  # Deep Optimizer
+  optimizer:
+    type: "deep_optimizer"
+    hidden_dim: 256
+    
+  # HOPE architecture
+  hope:
+    enable_hebbian: true
+    self_modifying: true
+
+training:
+  batch_size: 32
+  learning_rate: 2e-5
+  num_epochs: 3
+  warmup_steps: 500
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+task1:
+  name: "sentiment_analysis"
+  task_type: "classification"
+  num_labels: 2
+
+task2:
+  name: "genre_classification"
+  task_type: "multi_label_classification"
+  num_labels: 4
+
+evaluation:
+  eval_steps: 100
+  save_steps: 100
+  eval_strategy: "steps"
+
+hardware:
+  device: "cuda"
+  mixed_precision: "fp16"
+  gradient_accumulation_steps: 1
